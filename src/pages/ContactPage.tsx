@@ -66,10 +66,10 @@ export const ContactPage: React.FC = () => {
                   <div>
                     <span className="text-xs text-slate-400 font-medium block">অফিসিয়াল ইমেইল সাপোর্ট</span>
                     <a
-                      href="mailto:"
+                      href="mailto:digitalmarketinhaidarbhai@gmail.com"
                       className="font-semibold text-slate-900 text-sm break-all hover:text-emerald-700"
                     >
-                      
+                      digitalmarketinhaidarbhai@gmail.com 
                     </a>
                   </div>
                 </li>

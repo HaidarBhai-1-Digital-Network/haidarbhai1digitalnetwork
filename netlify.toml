@@ -1,0 +1,85 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = [
+    "firebase-admin",
+    "express",
+    "serverless-http",
+    "cors",
+    "cookie-parser",
+    "jsonwebtoken",
+    "nodemailer",
+    "dotenv"
+  ]
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/api/sitemap.xml"
+  status = 200
+
+[[redirects]]
+  from = "/robots.txt"
+  to = "/.netlify/functions/api/robots.txt"
+  status = 200
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/student/setup-account"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store, no-cache, must-revalidate, private"
+    Pragma = "no-cache"
+
+[[headers]]
+  for = "/payment/success"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store, no-cache, must-revalidate, private"
+    Pragma = "no-cache"
+
+[[headers]]
+  for = "/api/student/setup-*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store, no-cache, must-revalidate, private"
+    Pragma = "no-cache"
+
+[[headers]]
+  for = "/api/payment/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store, no-cache, must-revalidate, private"
+    Pragma = "no-cache"
+
+[[headers]]
+  for = "/api/student/courses/*/resources/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "private, no-store, no-cache, must-revalidate"
+    X-Content-Type-Options = "nosniff"
+    Pragma = "no-cache"
+
+[[headers]]
+  for = "/api/student/downloads/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "private, no-store, no-cache, must-revalidate"
+    X-Content-Type-Options = "nosniff"
+    Pragma = "no-cache"
+
